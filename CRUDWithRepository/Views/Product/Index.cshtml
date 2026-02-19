@@ -1,0 +1,49 @@
+﻿@model IEnumerable<CRUDWithRepository.Core.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<form method="get" asp-action="SearchIndex">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Search by product name" name="searchString" value="@ViewData["CurrentFilter"]">
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>ProductName</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Task</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.ProductName</td>
+                    <td>@p.Price</td>
+                    <td>@p.Qty</td>
+                    
+                    <td>
+                        <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-primary">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-danger">Edit </a> |
+                        <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-info">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

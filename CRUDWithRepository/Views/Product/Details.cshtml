@@ -1,0 +1,16 @@
+﻿@model CRUDWithRepository.Core.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h2>Product Details</h2>
+
+<div>
+    <p><b>Product Name </b> :       @Model.ProductName</p>
+    <p><b>Product Price </b> :      @Model.Price</p>
+    <p><b>Product Quantity </b>:    @Model.Qty</p>
+    
+</div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
