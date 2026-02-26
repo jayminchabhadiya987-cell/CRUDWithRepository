@@ -15,6 +15,7 @@ namespace CRUDWithRepository.Infrastructure.Implementations
     public class DepartmentRepository : IDepartmentRepository
     {
         private readonly MyAppDbContext _context;
+
         public DepartmentRepository(MyAppDbContext context) => _context = context;
 
         public async Task<IEnumerable<Department>> GetAllByKeyword(string keyword)
@@ -34,19 +35,19 @@ namespace CRUDWithRepository.Infrastructure.Implementations
         public async Task Add(Department model)
         {
             await _context.Departments.AddAsync(model);
-            await _context.SaveChangesAsync();
         }
 
         public async Task Update(Department model)
         {
             _context.Departments.Update(model);
-            await _context.SaveChangesAsync();
+            await Task.CompletedTask;
         }
 
         public async Task Delete(int id)
         {
             var d = await _context.Departments.FindAsync(id);
-            if (d != null) { _context.Departments.Remove(d); await _context.SaveChangesAsync(); }
+            if (d != null) { _context.Departments.Remove(d); }
+            await Task.CompletedTask;
         }
     }
 }

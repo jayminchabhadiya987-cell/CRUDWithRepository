@@ -9,17 +9,20 @@ using CRUDWithRepository.Core.Entities;
 
 namespace CRUDWithRepository.UI.Controllers
 {
+    
     public class DepartmentController : Controller
     {
-        private readonly IDepartmentRepository _repository;
+       // private readonly IDepartmentRepository _repository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public DepartmentController(IDepartmentRepository repository)
+        public DepartmentController(IDepartmentRepository repository, IUnitOfWork unitOfWork)
         {
-            _repository = repository;
+            //_repository = repository;
+            _unitOfWork = unitOfWork;           
         }
         public async Task<IActionResult> Index()
         {
-            var departments = await _repository.GetAll();
+            var departments = await _unitOfWork.Departments.GetAll();
             return View(departments);
         }
 
@@ -38,7 +41,8 @@ namespace CRUDWithRepository.UI.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _repository.Add(department);
+                await _unitOfWork.Departments.Add(department);
+                await _unitOfWork.SaveAsync();
                 return RedirectToAction("Index");
             }
             return View(department);
@@ -46,7 +50,7 @@ namespace CRUDWithRepository.UI.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var department = await _repository.GetById(id);
+            var department = await _unitOfWork.Departments.GetById(id);
             if (department == null) return NotFound();
             return View(department);
         }
@@ -56,7 +60,8 @@ namespace CRUDWithRepository.UI.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _repository.Update(department);
+                await _unitOfWork.Departments.Update(department);
+                await _unitOfWork.SaveAsync();
                 return RedirectToAction("Index");
             }
             return View(department);
@@ -64,13 +69,14 @@ namespace CRUDWithRepository.UI.Controllers
 
         public async Task<IActionResult> Delete(int id)
         {
-            await _repository.Delete(id);
+            await _unitOfWork.Departments.Delete(id);
+            await _unitOfWork.SaveAsync();
             return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Details(int id)
         {
-            var department = await _repository.GetById(id);
+            var department = await _unitOfWork.Departments.GetById(id);
             if (department == null) return NotFound();
             return View(department);
         }
@@ -80,14 +86,15 @@ namespace CRUDWithRepository.UI.Controllers
 
             if (string.IsNullOrEmpty(searchString))
             {
-                var departments = await _repository.GetAll();
+                var departments = await _unitOfWork.Departments.GetAll();
                 return View("Index", departments);
             }
             else
             {
-                var departments = await _repository.GetAllByKeyword(searchString);
+                var departments = await _unitOfWork.Departments.GetAllByKeyword(searchString);
                 return View("Index", departments);
             }
         }
-    }
+    } 
 }
+    

@@ -12,10 +12,14 @@ namespace CRUDWithRepository.UI.Controllers
     public class ProductController : Controller
     {
         private readonly IProductRepository _repository;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IDepartmentRepository _departmentRepository;
 
-        public ProductController(IProductRepository repository)
+        public ProductController(IProductRepository repository, IUnitOfWork unitOfWork, IDepartmentRepository departmentRepository)
         {
             _repository = repository;
+            _unitOfWork = unitOfWork;
+            _departmentRepository = departmentRepository;
         }
         public async Task<IActionResult> Index()
         {
@@ -40,6 +44,7 @@ namespace CRUDWithRepository.UI.Controllers
             if (ModelState.IsValid)
             {
                 await _repository.Add(product);
+                await _unitOfWork.SaveAsync();
                 return RedirectToAction("Index");
             }
             return View(product);
@@ -58,6 +63,7 @@ namespace CRUDWithRepository.UI.Controllers
             if (ModelState.IsValid)
             {
                 await _repository.Update(product);
+                await _unitOfWork.SaveAsync();
                 return RedirectToAction("Index");
             }
             return View(product);
@@ -66,6 +72,7 @@ namespace CRUDWithRepository.UI.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             await _repository.Delete(id);
+            await _unitOfWork.SaveAsync();
             return RedirectToAction("Index");
         }
 

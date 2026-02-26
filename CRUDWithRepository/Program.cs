@@ -1,8 +1,10 @@
 using CRUDWithRepository.Core;
-using CRUDWithRepository.Infrastructure.Interfaces;
-using CRUDWithRepository.Infrastructure.Implementations;
-using Microsoft.EntityFrameworkCore;
 using CRUDWithRepository.Core.Entities;
+using CRUDWithRepository.Infrastructure.Implementations;
+using CRUDWithRepository.Infrastructure.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using CRUDWithRepository.Core.Models;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,7 @@ builder.Services.AddDbContext<MyAppDbContext>(options =>
 
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 var app = builder.Build();
 

@@ -8,6 +8,11 @@
 
 <a asp-action="Create" class="btn btn-success mb-3">Create New Department</a>
 
+<div class="input-group mb-3">
+    <input type="text" class="form-control" placeholder="Search by Department name" name="searchString" value="@ViewData["CurrentFilter"]">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+</div>
+
 <table class="table">
     <thead>
         <tr>

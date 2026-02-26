@@ -14,8 +14,12 @@ namespace CRUDWithRepository.Infrastructure.Implementations
 {
     public class ProductRepository : IProductRepository
     {
-        private readonly MyAppDbContext _context;
-        public ProductRepository(MyAppDbContext context) => _context = context;
+       private readonly MyAppDbContext _context;
+
+        public ProductRepository(MyAppDbContext context)
+        {
+            _context = context;
+        }
 
         public async Task<IEnumerable<Product>> GetAllByKeyword(string keyword)
         {
@@ -34,19 +38,22 @@ namespace CRUDWithRepository.Infrastructure.Implementations
         public async Task Add(Product model)
         {
             await _context.Products.AddAsync(model);
-            await _context.SaveChangesAsync();
+           
         }
 
         public async Task Update(Product model)
         {
             _context.Products.Update(model);
-            await _context.SaveChangesAsync();
+            await Task.CompletedTask;
+            
         }
 
         public async Task Delete(int id)
         {
             var p = await _context.Products.FindAsync(id);
-            if (p != null) { _context.Products.Remove(p); await _context.SaveChangesAsync(); }
+            if (p != null) { _context.Products.Remove(p); }
+            await Task.CompletedTask;
+            
         }
     }
 }
